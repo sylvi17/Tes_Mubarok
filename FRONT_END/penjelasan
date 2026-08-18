@@ -1,0 +1,12 @@
+# Desain Front End Soal 1 — Rancangan Layar Kasir
+
+[Wireframe Layar Kasir](../ASSETS/wireframe-kasir.svg)
+
+## (a) Posisi tiap area
+Kolom pencarian/scan di paling atas (fokus otomatis). Keranjang belanja di kiri, area terluas. Ringkasan total & pembayaran di kanan. Tombol aksi (Bayar/Batal/Cetak Ulang) di paling bawah, lebar penuh.
+
+## (b) Elemen paling ditonjolkan
+Kolom pencarian/scan dan angka Total — titik interaksi & informasi paling krusial selama transaksi.
+
+## (c) Akomodasi kasir tanpa mouse
+Fokus otomatis ke kolom scan saat halaman dibuka; setelah scan, fokus kembali otomatis ke kolom scan; tombol aksi diberi shortcut keyboard (F10 Bayar, F9 Batal, F8 Cetak Ulang); navigasi antar kolom pembayaran pakai urutan Tab/Enter logis, sehingga satu transaksi bisa selesai tanpa mouse.
