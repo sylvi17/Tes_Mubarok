@@ -1,0 +1,5 @@
+### Soal 3 — Nomor Invoice Berurutan Otomatis
+
+**(a)** Saat transaksi baru mulai diproses, sistem mengambil tanggal hari itu, lalu mencari nomor urut terakhir yang sudah tercatat untuk tanggal tersebut. Kalau ditemukan (misal nomor terakhir `0006`), sistem menaikkannya jadi `0007`. Kalau tidak ditemukan sama sekali (belum ada transaksi di tanggal itu), sistem mulai dari `0001`. Nomor ini diformat 4 digit dengan angka nol di depan, lalu digabung dengan prefix `INV-` dan tanggal, menghasilkan sesuatu seperti `INV-20260812-0007`. Proses pencarian & penetapan nomor ini idealnya dikunci sesaat (transaction lock) supaya dua kasir yang input barengan tidak kebagian nomor yang sama.
+
+**(b)** Sistem tidak butuh mekanisme "reset manual" sama sekali, karena setiap kali mencari nomor urut terakhir, pencarian itu selalu difilter berdasarkan tanggal transaksi. Begitu tanggal berganti, otomatis tidak ada satu pun baris yang cocok untuk tanggal baru itu, sehingga sistem otomatis menganggap "belum ada transaksi hari ini" dan mulai lagi dari `0001`. Selama masih di tanggal yang sama, pencarian akan selalu menemukan nomor terakhir dan melanjutkannya.
